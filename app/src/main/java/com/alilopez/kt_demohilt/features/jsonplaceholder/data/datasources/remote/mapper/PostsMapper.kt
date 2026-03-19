@@ -1,7 +1,7 @@
-package com.alilopez.demo.features.jsonplaceholder.data.datasources.remote.mapper
+package com.alilopez.kt_demohilt.features.jsonplaceholder.data.datasources.remote.mapper
 
-import com.alilopez.demo.features.jsonplaceholder.data.datasources.remote.models.PostsDto
-import com.alilopez.demo.features.jsonplaceholder.domain.entities.Posts
+import com.alilopez.kt_demohilt.features.jsonplaceholder.data.datasources.remote.models.PostsDto
+import com.alilopez.kt_demohilt.features.jsonplaceholder.domain.entities.Posts
 
 
 fun PostsDto.toDomain(): Posts {

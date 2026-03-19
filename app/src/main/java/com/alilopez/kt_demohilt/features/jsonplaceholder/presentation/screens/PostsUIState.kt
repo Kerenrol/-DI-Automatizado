@@ -1,6 +1,6 @@
-package com.alilopez.demo.features.jsonplaceholder.presentation.screens
+package com.alilopez.kt_demohilt.features.jsonplaceholder.presentation.screens
 
-import com.alilopez.demo.features.jsonplaceholder.domain.entities.Posts
+import com.alilopez.kt_demohilt.features.jsonplaceholder.domain.entities.Posts
 
 data class PostsUIState (
     val isLoading: Boolean = false,

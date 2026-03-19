@@ -1,16 +1,15 @@
-package com.alilopez.demo.features.jsonplaceholder.presentation.viewmodels
+package com.alilopez.kt_demohilt.features.jsonplaceholder.presentation.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.alilopez.demo.features.jsonplaceholder.domain.entities.Posts
-import com.alilopez.demo.features.jsonplaceholder.domain.usescases.GetPostsUseCase
-import com.alilopez.demo.features.jsonplaceholder.presentation.screens.PostsUIState
+import com.alilopez.kt_demohilt.features.jsonplaceholder.domain.usescases.GetPostsUseCase
+import com.alilopez.kt_demohilt.features.jsonplaceholder.presentation.screens.PostsUIState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
 class PostsViewModel @Inject constructor(
@@ -24,19 +23,17 @@ class PostsViewModel @Inject constructor(
     }
 
     private fun loadPosts(){
-        _uiState.update { it.copy(isLoading = true) }
-
         viewModelScope.launch {
-            val result = getPostsUseCase()
-            _uiState.update { currentState ->
-                result.fold(
-                    onSuccess = { list ->
-                        currentState.copy(isLoading = false, posts = list)
-                    },
-                    onFailure = { error ->
-                        currentState.copy(isLoading = false, error = error.message)
-                    }
-                )
+            _uiState.update { it.copy(isLoading = true) }
+            try {
+                val posts = getPostsUseCase()
+                _uiState.update {
+                    it.copy(isLoading = false, posts = posts)
+                }
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(isLoading = false, error = e.message)
+                }
             }
         }
     }

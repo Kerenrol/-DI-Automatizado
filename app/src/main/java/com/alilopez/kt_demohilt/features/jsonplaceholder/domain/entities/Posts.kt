@@ -1,4 +1,4 @@
-package com.alilopez.demo.features.jsonplaceholder.domain.entities
+package com.alilopez.kt_demohilt.features.jsonplaceholder.domain.entities
 
 data class Posts(
     val id: Int,

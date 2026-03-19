@@ -1,6 +1,6 @@
-package com.alilopez.demo.features.jsonplaceholder.domain.repositories
+package com.alilopez.kt_demohilt.features.jsonplaceholder.domain.repositories
 
-import com.alilopez.demo.features.jsonplaceholder.domain.entities.Posts
+import com.alilopez.kt_demohilt.features.jsonplaceholder.domain.entities.Posts
 
 interface PostsRepository {
         suspend fun getPosts(): List<Posts>
